@@ -19,31 +19,11 @@ Whether you need a web app, game, calculator, or landing page, Architect AI hand
 
 ```mermaid
 flowchart TD
-    Start([User Input: Build a calculator app])
-    
-    subgraph Pipeline [" Agent Pipeline "]
-        Planner[Planner Agent<br/>Analyzes requirements] --> Architect
-        Architect[Architect Agent<br/>Designs structure] --> Coder
-        Coder[Coder Agent<br/>Implements code]
-    end
-    
-    Start --> Pipeline
-    Coder --> Files[Generated Files<br/>index.html<br/>style.css<br/>script.js<br/>README.md]
-    Files --> Download[Download ZIP]
-    
-    style Planner fill:#e3f2fd,stroke:#1976d2,stroke-width:3px,color:#000
-    style Architect fill:#fce4ec,stroke:#c2185b,stroke-width:3px,color:#000
-    style Coder fill:#e8f5e8,stroke:#388e3c,stroke-width:3px,color:#000
-    style Pipeline fill:#f8f9fa,stroke:#495057,stroke-width:3px,color:#000
-    style Start fill:#fff3e0,stroke:#f57c00,stroke-width:3px,color:#000
-    style Files fill:#f3e5f5,stroke:#7b1fa2,stroke-width:3px,color:#000
-    style Download fill:#e0f2f1,stroke:#00796b,stroke-width:3px,color:#000
-    
-    linkStyle 0 stroke:#2196f3,stroke-width:4px
-    linkStyle 1 stroke:#2196f3,stroke-width:4px
-    linkStyle 2 stroke:#2196f3,stroke-width:4px
-    linkStyle 3 stroke:#2196f3,stroke-width:4px
-    linkStyle 4 stroke:#2196f3,stroke-width:4px
+    Start(["User Prompt (Natural Language)"]) --> Planner["Planner Agent: Project Plan & Tech Stack"]
+    Planner --> Architect["Architect Agent: File Tree & Implementation Steps"]
+    Architect --> Coder["Coder Agent: Tool-Driven Code Generation"]
+    Coder --> Files["Generated Project Files"]
+    Files --> Download["Downloadable Project ZIP"]
 ```
 
 **Perfect For:** Rapid Prototyping • Learning • Client Demos • Side Projects
@@ -63,7 +43,7 @@ Or run locally:
 git clone <repository-url>
 cd architect-ai
 
-# Install dependencies  
+# Install dependencies
 pip install streamlit groq langchain-groq langgraph python-dotenv
 
 # Add your Groq API key to .env file
@@ -77,7 +57,7 @@ streamlit run app.py
 
 1. **Launch:** `streamlit run app.py`
 2. **Describe:** "Build a to-do app with dark theme"
-3. **Watch:** Agents collaborate in real-time  
+3. **Watch:** Agents collaborate in real-time
 4. **Download:** Get your complete project ZIP
 
 **Tech Stack:** Streamlit • LangGraph • Groq API • GPT-OSS-120B
