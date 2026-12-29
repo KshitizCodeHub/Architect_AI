@@ -24,7 +24,7 @@ try:
         groq_api_key = st.secrets["GROQ_API_KEY"]
         # Clean the key - remove any whitespace
         groq_api_key = groq_api_key.strip() if groq_api_key else None
-except (ImportError, AttributeError, KeyError):
+except (ImportError, AttributeError, KeyError, FileNotFoundError):
     pass
 
 # Fallback to environment variable
