@@ -732,8 +732,37 @@ def render_last_result():
         st.markdown("### 📂 Project Location")
         st.code(root, language="bash")
 
-    if root and os.path.isdir(root) and os.listdir(root):
-        zip_data = create_project_zip(root)
+    if root and os.path.isdir(root):
+        st.markdown("### 👁️ File Preview")
+        file_list = []
+        for dirpath, _, filenames in os.walk(root):
+            for filename in filenames:
+                full_path = os.path.join(dirpath, filename)
+                rel_path = os.path.relpath(full_path, root)
+                file_list.append(rel_path)
+        file_list.sort()
+        if file_list:
+            selected_file = st.selectbox("Select a file to preview", file_list, key="preview_file")
+            if selected_file:
+                full_path = os.path.join(root, selected_file)
+                try:
+                    with open(full_path, "r", encoding="utf-8", errors="replace") as f:
+                        content = f.read()
+                    if len(content) > 50000:
+                        content = content[:50000] + "\n... (truncated)"
+                    ext = os.path.splitext(selected_file)[1].lower()
+                    lang_map = {
+                        ".py": "python", ".js": "javascript", ".ts": "typescript",
+                        ".html": "html", ".css": "css", ".json": "json",
+                        ".md": "markdown", ".yaml": "yaml", ".yml": "yaml",
+                        ".txt": "text", ".sh": "bash", ".sql": "sql",
+                    }
+                    lang = lang_map.get(ext, "text")
+                    st.code(content, language=lang)
+                except Exception as e:
+                    st.error(f"Could not read file: {e}")
+        else:
+            st.info("No files to preview.")
         is_complete = status == "success"
         st.download_button(
             "📦 Download ZIP" if is_complete else "📦 Download Partial ZIP",
