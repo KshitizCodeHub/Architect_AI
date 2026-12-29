@@ -27,7 +27,7 @@ def create_project_zip(project_path):
 # Page config
 st.set_page_config(
     page_title="Architect AI - Autonomous Code Generator",
-    page_icon="ðŸ¤–",
+    page_icon="🛠️",
     layout="centered",
     initial_sidebar_state="expanded"
 )
@@ -675,30 +675,30 @@ def render_last_result():
     if st.session_state.error_message:
         st.warning(f"Generation detail: {st.session_state.error_message}")
 
-    st.markdown(f"### ðŸ“ Last prompt")
+    st.markdown(f"### 📝 Last prompt")
     st.write(f"> {st.session_state.last_prompt}")
     st.caption(f"Recursion limit: {st.session_state.last_recursion_limit}")
 
     plan = result.get("plan") if isinstance(result, dict) else None
     if plan:
-        st.markdown(f"### ðŸ“ {plan.get('name') or 'Project'}")
+        st.markdown(f"### 📁 {plan.get('name') or 'Project'}")
         if plan.get("description"):
             st.write(plan["description"])
         st.caption(f"Stack: {plan.get('techstack') or 'Unknown'}")
         features = plan.get("features") or []
         if features:
-            st.markdown("**Features:** " + " Â· ".join(str(feature) for feature in features))
+            st.markdown("**Features:** " + " · ".join(str(feature) for feature in features))
 
     col1, col2, col3 = st.columns(3)
-    col1.metric("â±ï¸ Time", f"{st.session_state.generation_time:.1f}s")
+    col1.metric("⏱️ Time", f"{st.session_state.generation_time:.1f}s")
     if st.session_state.planned_count:
         col2.metric(
-            "ðŸ“„ Files",
+            "📄 Files",
             f"{st.session_state.present_count}/{st.session_state.planned_count}",
         )
     else:
-        col2.metric("ðŸ“„ Files", f"{len(st.session_state.actual_files)}")
-    col3.metric("ðŸ’¾ Size", _format_size(st.session_state.total_size))
+        col2.metric("📄 Files", f"{len(st.session_state.actual_files)}")
+    col3.metric("💾 Size", _format_size(st.session_state.total_size))
 
     if (
         status == "partial"
@@ -713,30 +713,30 @@ def render_last_result():
         )
         st.warning("Missing files: " + ", ".join(f"`{path}`" for path in missing) + extra)
 
-    st.markdown("### ðŸ“ Generated Files")
+    st.markdown("### 📁 Generated Files")
     plan_files = (plan or {}).get("files") or []
     if plan_files:
         for file_info in plan_files:
             path = file_info.get("path", "")
             present = _file_exists(root, path)
-            icon = "âœ…" if present else "âš ï¸"
+            icon = "✅" if present else "⚠️"
             purpose = file_info.get("purpose") or "Generated file"
-            st.markdown(f"- {icon} **`{path}`** â€” {purpose}")
+            st.markdown(f"- {icon} **`{path}`** — {purpose}")
     elif st.session_state.actual_files:
         for path in st.session_state.actual_files:
-            st.markdown(f"- âœ… `{path}`")
+            st.markdown(f"- ✅ `{path}`")
     else:
         st.warning("No files were generated.")
 
     if root:
-        st.markdown("### ðŸ“‚ Project Location")
+        st.markdown("### 📂 Project Location")
         st.code(root, language="bash")
 
     if root and os.path.isdir(root) and os.listdir(root):
         zip_data = create_project_zip(root)
         is_complete = status == "success"
         st.download_button(
-            "ðŸ“¦ Download ZIP" if is_complete else "ðŸ“¦ Download Partial ZIP",
+            "📦 Download ZIP" if is_complete else "📦 Download Partial ZIP",
             data=zip_data,
             file_name=_safe_zip_name(st.session_state.last_prompt),
             mime="application/zip",
@@ -746,7 +746,7 @@ def render_last_result():
     else:
         st.warning("No files are available for download.")
 
-    with st.expander("ðŸš€ Next Steps", expanded=False):
+    with st.expander("🚀 Next Steps", expanded=False):
         st.markdown(
             "1. Download and extract the ZIP.\n"
             "2. Open the main HTML file in a browser for static projects.\n"
@@ -757,14 +757,14 @@ def render_last_result():
 # Header
 st.markdown("""
 <div style="text-align: center; margin-bottom: 3rem;">
-    <div class="main-title">ðŸ› ï¸ ARCHITECT AI</div>
+    <div class="main-title">🛠️ ARCHITECT AI</div>
     <div class="subtitle">Autonomous Code Generation Agent</div>
 </div>
 """, unsafe_allow_html=True)
 
 # Sidebar
 with st.sidebar:
-    st.markdown('<p style="font-size: 1.3rem; color: #e0e0e0; font-weight: 700;">âš™ï¸ Settings</p>', unsafe_allow_html=True)
+    st.markdown('<p style="font-size: 1.3rem; color: #e0e0e0; font-weight: 700;">⚙️ Settings</p>', unsafe_allow_html=True)
     
     recursion_limit = st.slider("Recursion Limit", 50, 200, 100, 10, 
                                help="Controls AI decision steps: Lower = Faster/Simpler, Higher = More Complex/Detailed")
@@ -774,45 +774,45 @@ with st.sidebar:
     
     # Add helpful explanation
     if recursion_limit <= 75:
-        st.caption("ðŸš€ **Fast Mode** - Quick, simple projects")
+        st.caption("⚡ **Fast Mode** - Quick, simple projects")
     elif recursion_limit <= 125:
-        st.caption("âš–ï¸ **Balanced** - Good for most projects")
+        st.caption("⚖️ **Balanced** - Good for most projects")
     else:
-        st.caption("ðŸ”¥ **Complex Mode** - Detailed, feature-rich projects")
+        st.caption("🔥 **Complex Mode** - Detailed, feature-rich projects")
     
     st.markdown("---")
-    st.markdown('<p style="font-size: 1.3rem; color: #e0e0e0; font-weight: 700;">ðŸ“Š Info</p>', unsafe_allow_html=True)
+    st.markdown('<p style="font-size: 1.3rem; color: #e0e0e0; font-weight: 700;">📊 Info</p>', unsafe_allow_html=True)
     st.info("""
     **Architect AI** uses a 3-agent workflow:
-    - ðŸ§  **Planner**: Analyzes your request
-    - ðŸ—ï¸ **Architect**: Creates tasks
-    - ðŸ’» **Coder**: Writes code
+    - 🧠 **Planner**: Analyzes your request
+    - 🏗️ **Architect**: Creates tasks
+    - 💻 **Coder**: Writes code
     """)
     
     st.markdown("---")
-    st.markdown('<p style="font-size: 1.2rem; color: #e0e0e0; font-weight: 700; margin-bottom: 0.5rem;">ðŸ’¡ Examples</p>', unsafe_allow_html=True)
+    st.markdown('<p style="font-size: 1.2rem; color: #e0e0e0; font-weight: 700; margin-bottom: 0.5rem;">💡 Examples</p>', unsafe_allow_html=True)
     
     # Dynamic examples based on recursion limit
     if recursion_limit <= 75:
         # Fast Mode - Simple projects
         examples = [
-            ("ðŸ§® Calculator", "Create a simple calculator with HTML, CSS, and JavaScript"),
-            ("ðŸ“ Todo List", "Build a basic todo list with local storage"),
-            ("ðŸŽ² Dice Game", "Create a simple dice rolling game")
+            ("🧮 Calculator", "Create a simple calculator with HTML, CSS, and JavaScript"),
+            ("📝 Todo List", "Build a basic todo list with local storage"),
+            ("🎲 Dice Game", "Create a simple dice rolling game")
         ]
     elif recursion_limit <= 125:
         # Balanced Mode - Moderate complexity
         examples = [
-            ("ðŸ§® Calculator", "Create a calculator web app with HTML, CSS, and JavaScript with memory functions"),
-            ("ðŸ“ Todo List", "Build a todo list app with local storage, filters, and edit functionality"),
-            ("ðŸ”Œ REST API", "Create a FastAPI REST API with SQLite database and basic CRUD operations")
+            ("🧮 Calculator", "Create a calculator web app with HTML, CSS, and JavaScript with memory functions"),
+            ("📝 Todo List", "Build a todo list app with local storage, filters, and edit functionality"),
+            ("🔌 REST API", "Create a FastAPI REST API with SQLite database and basic CRUD operations")
         ]
     else:
         # Complex Mode - Advanced projects
         examples = [
-            ("ðŸ§® Calculator", "Create an advanced calculator with HTML, CSS, and JavaScript featuring scientific functions, history, and keyboard support"),
-            ("ðŸ“ Todo List", "Build a comprehensive todo list app with local storage, categories, due dates, search, and import/export features"),
-            ("ðŸ”Œ REST API", "Create a complete FastAPI REST API with SQLite database, authentication, data validation, and API documentation")
+            ("🧮 Calculator", "Create an advanced calculator with HTML, CSS, and JavaScript featuring scientific functions, history, and keyboard support"),
+            ("📝 Todo List", "Build a comprehensive todo list app with local storage, categories, due dates, search, and import/export features"),
+            ("🔌 REST API", "Create a complete FastAPI REST API with SQLite database, authentication, data validation, and API documentation")
         ]
     
     # Custom CSS for compact example buttons
@@ -841,7 +841,7 @@ with st.sidebar:
             st.session_state.prompt_input = full
 
     st.markdown("---")
-    st.markdown("### ðŸ”‘ API Status")
+    st.markdown("### 🔑 API Status")
     if _has_groq_key():
         st.success("Groq API key configured")
         st.caption("Validity is checked when you run a generation.")
@@ -861,7 +861,7 @@ user_prompt = st.text_area(
 )
 
 generate_button = st.button(
-    "âœ¨ Generate Project",
+    "✨ Generate Project",
     type="primary",
     disabled=not _has_groq_key(),
 )
@@ -870,7 +870,7 @@ if not _has_groq_key():
     st.info("Add a Groq API key in the sidebar to enable generation.")
 
 if generate_button and not user_prompt:
-    st.warning("âš ï¸ Please enter a project description first!")
+    st.warning("⚠️ Please enter a project description first!")
 elif generate_button and user_prompt:
     # Clear the previous run so a failure cannot leave stale success content.
     st.session_state.result = None
@@ -904,9 +904,9 @@ elif generate_button and user_prompt:
         progress_bar.progress(max(0, min(100, int(progress))))
 
     update_ui(
-        "â³ **Planner** - Starting...",
-        "â¸ **Architect** - Waiting...",
-        "â¸ **Coder** - Waiting...",
+        "⏳ **Planner** - Starting...",
+        "⏸ **Architect** - Waiting...",
+        "⏸ **Coder** - Waiting...",
         "Starting agent...",
         0,
     )
@@ -915,42 +915,42 @@ elif generate_button and user_prompt:
         stage = event.get("stage")
         if stage == "planner":
             update_ui(
-                "âœ… **Planner** - Complete",
-                "â³ **Architect** - Waiting...",
-                "â¸ **Coder** - Waiting...",
+                "✅ **Planner** - Complete",
+                "⏳ **Architect** - Waiting...",
+                "⏸ **Coder** - Waiting...",
                 event.get("message", "Planner: complete"),
                 event.get("progress", 12),
             )
         elif stage == "architect":
             update_ui(
-                "âœ… **Planner** - Complete",
-                "âœ… **Architect** - Complete",
-                "ðŸ”„ **Coder** - Starting...",
+                "✅ **Planner** - Complete",
+                "✅ **Architect** - Complete",
+                "🚀 **Coder** - Starting...",
                 event.get("message", "Architect: complete"),
                 event.get("progress", 30),
             )
         elif stage == "coder":
             if event.get("done"):
                 update_ui(
-                    "âœ… **Planner** - Complete",
-                    "âœ… **Architect** - Complete",
-                    f"âœ… **Coder** - Complete ({event.get('total', 0)} steps)",
+                    "✅ **Planner** - Complete",
+                    "✅ **Architect** - Complete",
+                    f"✅ **Coder** - Complete ({event.get('total', 0)} steps)",
                     event.get("message", "Coder: complete"),
                     100,
                 )
             else:
                 update_ui(
-                    "âœ… **Planner** - Complete",
-                    "âœ… **Architect** - Complete",
-                    f"ðŸ”„ **Coder** - Writing file {event.get('step', 0)}/{event.get('total', 0)}",
+                    "✅ **Planner** - Complete",
+                    "✅ **Architect** - Complete",
+                    f"🚀 **Coder** - Writing file {event.get('step', 0)}/{event.get('total', 0)}",
                     event.get("message", "Coder: working..."),
                     event.get("progress", 40),
                 )
         elif stage == "error":
             update_ui(
-                "âš  **Planner/Architect** - Stopped",
-                "âš  **Architect/Coder** - Stopped",
-                "âš  **Coder** - Stopped",
+                "⚠️ **Planner/Architect** - Stopped",
+                "⚠️ **Architect/Coder** - Stopped",
+                "⚠️ **Coder** - Stopped",
                 event.get("message", "Generation failed"),
                 0,
             )
@@ -978,7 +978,7 @@ if st.session_state.result or st.session_state.project_root:
     render_last_result()
 
 # Footer
-with st.expander("ðŸ“ˆ System Information", expanded=False):
+with st.expander("📈 System Information", expanded=False):
     col1, col2 = st.columns(2)
     with col1:
         st.markdown("""
@@ -999,7 +999,7 @@ st.markdown("---")
 st.markdown("""
 <div style='text-align: center; padding: 20px;'>
     <p style='color: #666; font-size: 0.9rem;'>
-        Built with â¤ï¸ using <span style='color: #00d4ff;'>LangGraph</span> & <span style='color: #00d4ff;'>Groq</span>
+        Built with ❤️ using <span style='color: #00d4ff;'>LangGraph</span> & <span style='color: #00d4ff;'>Groq</span>
     </p>
     <p style='color: #999; font-size: 0.8rem; margin-top: 10px;'>
         <strong style='background: linear-gradient(90deg, #00d4ff 0%, #7b2cbf 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent;'>
