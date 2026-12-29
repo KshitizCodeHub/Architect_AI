@@ -66,6 +66,7 @@ def generate_project(
     user_prompt: str,
     recursion_limit: int,
     on_update: Optional[Callable[[dict], None]] = None,
+    timeout_seconds: int = 300,
 ):
     """Run the agent graph and return a UI-safe result summary.
 
@@ -95,6 +96,10 @@ def generate_project(
             {"recursion_limit": recursion_limit},
             stream_mode="updates",
         ):
+            if time.time() - started > timeout_seconds:
+                error = f"Generation timed out after {timeout_seconds} seconds."
+                on_update({"stage": "error", "message": error, "progress": 0})
+                break
             if not isinstance(update, dict):
                 continue
 

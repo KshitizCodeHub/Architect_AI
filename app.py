@@ -798,6 +798,11 @@ with st.sidebar:
     recursion_limit = st.slider("Recursion Limit", 50, 200, 100, 10, 
                                help="Controls AI decision steps: Lower = Faster/Simpler, Higher = More Complex/Detailed")
     
+    timeout_seconds = st.slider(
+        "Max Generation Time (s)", 60, 600, 300, 30,
+        help="Stop generation after this many seconds to avoid runaway runs.",
+    )
+    
     # Store in session state for dynamic examples
     st.session_state.recursion_limit = recursion_limit
     
@@ -989,6 +994,7 @@ elif generate_button and user_prompt:
         user_prompt=user_prompt,
         recursion_limit=recursion_limit,
         on_update=on_update,
+        timeout_seconds=timeout_seconds,
     )
 
     st.session_state.result = run["result"]
